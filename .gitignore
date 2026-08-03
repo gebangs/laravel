@@ -1,11 +1,78 @@
 ```
-# Dependencies
+# Dependency directories
+vendor/
 node_modules/
+
+# Laravel specific
+bootstrap/cache/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+public/storage/
+
+# Environment
+.env
+.env.local
+.env.*
+!.env.example
+
+# Logs
+*.log
+storage/logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled files
+*.pyc
+__pycache__/
+*.class
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.out
 
 # Build artifacts
 dist/
 build/
 target/
+coverage/
+htmlcov/
+.coverage
+
+# Temporary files
+*.tmp
+*.temp
+
+# Package management
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Laravel storage
+storage/app/public/
+storage/framework/cache/data/
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# Cache
+.cache/
+.mypy_cache/
+.pytest_cache/
+.gradle/
 
 # Compressed files
 *.zip
@@ -30,153 +97,4 @@ target/
 *.tar.bz2
 *.tar.xz
 *.tar.zst
-
-# Logs
-*.log
-
-# Environment
-.env
-.env.local
-.env.*
-
-# Editors
-.vscode/
-.idea/
-*.swp
-*.swo
-*.tmp
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.git/
-.mypy_cache/
-.pytest_cache/
-.hypothesis/
-
-# Node.js
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-node_modules/
-jspm_packages/
-web_modules/
-lib-cov/
-*.seed
-*.pid
-*.gz
-*.tar
-*.tgz
-*.tar.gz
-*.zip
-npm-shrinkwrap.json
-.npm
-.nyc_output
-coverage/
-.nyc_output/
-istanbul/
-.mocha.opts
-.travis.yml
-circle.yml
-appveyor.yml
-.codeclimate.yml
-.codacy.yml
-.lgtm.yml
-.dependabot/
-.github/
-.DS_Store
-Thumbs.db
-
-# Java
-*.class
-*.jar
-*.war
-*.ear
-*.zip
-*.tar
-*.tar.gz
-target/
-build/
-.gradle/
-!src/main/resources/static/**
-!src/main/resources/public/**
-
-# C/C++
-*.o
-*.a
-*.so
-*.dll
-*.exe
-*.out
-*.dylib
-*.obj
-
-# Ruby
-*.gem
-*.rbc
-extdoc/
-.irb_history
-log/
-pkg/
-rdoc/
-spec/reports/
-test/tmp/
-test/version_tmp/
-tmp/
-
-# Go
-*.o
-*.so
-*.a
-*.out
-*.test
-*.prof
-bin/
-vendor/
-
-# PHP
-*.phar
-vendor/
-composer.lock
-.php_cs
-.php_cs.dist
-.php_cs.cache
-.scrutinizer.yml
-.styleci.yml
-.phpunit.result.cache
-
-# CSS/JS build tools
-.sass-cache/
-*.css.map
-*.js.map
-.npmignore
-.eslintcache
-.stylelintcache
-
-# Images (not to be ignored as per instructions)
-# *.png
-# *.jpg
-# *.jpeg
-# *.bmp
-# *.gif
-# *.webm
-
-# Original rules preserved
-*.log
 ```
