@@ -1,45 +1,105 @@
-```
 # Compiled and build artifacts
 *.pyc
 __pycache__/
 *.o
 *.obj
-dist/
-build/
-target/
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
 
 # Dependencies
 node_modules/
 vendor/
-composer.lock
-*.lock
-.env
-.env.local
-.env.*
+*.egg-info/
+.eggs/
+build/
+dist/
+.sass-cache/
+.npm/
+.bower-cache/
+.bower-registry/
+.bower-tmp/
+.jspm/
 
-# Logs and temp files
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# Logs
 *.log
-*.tmp
-*.swp
-*.swo
 
-# Editors
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.tox/
+nosetests.xml
+coverage.xml
+
+# IDE specific
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
 
-# Coverage
-.coverage
-coverage/
-htmlcov/
+# Environment specific
+.env
+.env.local
+*.env
+*.env.*
 
-# OS
-.DS_Store
-Thumbs.db
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
 
-# Cache
-.mypy_cache/
-.pytest_cache/
-.phpunit.result.cache
-```
+# Laravel specific
+bootstrap/cache/
+storage/framework/cache/
+storage/logs/
+public/storage/
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst

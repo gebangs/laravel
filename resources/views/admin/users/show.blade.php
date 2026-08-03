@@ -1,91 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Details - Admin</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f5f5f5; }
-        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
-        .header { background: #333; color: white; padding: 20px; margin-bottom: 20px; }
-        .header h1 { font-size: 24px; }
-        .card { background: white; padding: 30px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .btn { display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 5px; cursor: pointer; border: none; font-size: 14px; }
-        .btn-primary { background: #007bff; color: white; }
-        .btn-secondary { background: #6c757d; color: white; }
-        .btn-warning { background: #ffc107; color: #333; }
-        .back-link { display: inline-block; margin-bottom: 15px; color: #007bff; text-decoration: none; }
-        .back-link:hover { text-decoration: underline; }
-        .detail-row { display: flex; padding: 15px 0; border-bottom: 1px solid #eee; }
-        .detail-row:last-child { border-bottom: none; }
-        .detail-label { width: 200px; font-weight: bold; color: #555; }
-        .detail-value { flex: 1; color: #333; }
-        .badge { padding: 5px 10px; border-radius: 3px; font-size: 12px; }
-        .badge-success { background: #28a745; color: white; }
-        .badge-secondary { background: #6c757d; color: white; }
-        .actions { margin-top: 20px; display: flex; gap: 10px; }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <div class="container">
-            <h1>User Details</h1>
-        </div>
+@extends('admin.layout')
+
+@section('content')
+<div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6">
+        <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-150 mb-4">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Back to Dashboard
+        </a>
+        <h1 class="text-2xl font-bold text-gray-800">User Details</h1>
     </div>
 
-    <div class="container">
-        <a href="{{ route('admin.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+    <!-- User Card -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <!-- Card Header with Avatar -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-blue-600 font-bold text-2xl shadow-lg">
+                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-white">{{ $user->name }}</h2>
+                    <p class="text-blue-100">{{ $user->email }}</p>
+                </div>
+            </div>
+        </div>
 
-        <div class="card">
-            <div class="detail-row">
-                <div class="detail-label">ID</div>
-                <div class="detail-value">{{ $user->id }}</div>
-            </div>
-            <div class="detail-row">
-                <div class="detail-label">Name</div>
-                <div class="detail-value">{{ $user->name }}</div>
-            </div>
-            <div class="detail-row">
-                <div class="detail-label">Email</div>
-                <div class="detail-value">{{ $user->email }}</div>
-            </div>
-            <div class="detail-row">
-                <div class="detail-label">Role</div>
-                <div class="detail-value">
+        <!-- User Info -->
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- ID -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-500 mb-1">User ID</p>
+                    <p class="font-semibold text-gray-800">#{{ $user->id }}</p>
+                </div>
+
+                <!-- Role Badge -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-500 mb-1">Role</p>
                     @if($user->is_admin)
-                        <span class="badge badge-success">Admin</span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                            Admin
+                        </span>
                     @else
-                        <span class="badge badge-secondary">User</span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800">
+                            User
+                        </span>
                     @endif
                 </div>
-            </div>
-            <div class="detail-row">
-                <div class="detail-label">Email Verified</div>
-                <div class="detail-value">
-                    {{ $user->email_verified_at ? $user->email_verified_at->format('Y-m-d H:i:s') : 'Not verified' }}
+
+                <!-- Created At -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-500 mb-1">Created At</p>
+                    <p class="font-semibold text-gray-800">{{ $user->created_at->format('d M Y, H:i') }}</p>
+                </div>
+
+                <!-- Updated At -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-500 mb-1">Last Updated</p>
+                    <p class="font-semibold text-gray-800">{{ $user->updated_at->format('d M Y, H:i') }}</p>
                 </div>
             </div>
-            <div class="detail-row">
-                <div class="detail-label">Created At</div>
-                <div class="detail-value">{{ $user->created_at->format('Y-m-d H:i:s') }}</div>
-            </div>
-            <div class="detail-row">
-                <div class="detail-label">Updated At</div>
-                <div class="detail-value">{{ $user->updated_at->format('Y-m-d H:i:s') }}</div>
-            </div>
 
-            <div class="actions">
-                <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary">Edit User</a>
-                <form action="{{ route('admin.users.toggle-admin', $user) }}" method="POST" style="display:inline;">
-                    @csrf
-                    @method('PATCH')
-                    <button type="submit" class="btn btn-warning">
-                        {{ $user->is_admin ? 'Remove Admin' : 'Make Admin' }}
-                    </button>
-                </form>
+            <!-- Actions -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="{{ route('admin.users.edit', $user) }}" class="flex-1 text-center px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-medium rounded-lg transition-colors duration-200 shadow-md">
+                        Edit User
+                    </a>
+                    
+                    <form action="{{ route('admin.users.toggle-admin', $user) }}" method="POST" class="flex-1">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="w-full px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors duration-200 shadow-md">
+                            {{ $user->is_admin ? 'Remove Admin Access' : 'Make Admin' }}
+                        </button>
+                    </form>
+                    
+                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="flex-1" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="w-full px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-colors duration-200 shadow-md">
+                            Delete User
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</body>
-</html>
+</div>
+@endsection

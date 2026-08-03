@@ -1,86 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create User - Admin</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f5f5f5; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background: #333; color: white; padding: 20px; margin-bottom: 20px; }
-        .header h1 { font-size: 24px; }
-        .card { background: white; padding: 30px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-        .form-group input[type="text"],
-        .form-group input[type="email"],
-        .form-group input[type="password"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 3px; font-size: 14px; }
-        .form-group input[type="checkbox"] { margin-right: 10px; }
-        .btn { display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 5px; cursor: pointer; border: none; font-size: 14px; }
-        .btn-primary { background: #007bff; color: white; }
-        .btn-secondary { background: #6c757d; color: white; }
-        .error { color: #dc3545; font-size: 12px; margin-top: 5px; }
-        .back-link { display: inline-block; margin-bottom: 15px; color: #007bff; text-decoration: none; }
-        .back-link:hover { text-decoration: underline; }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <div class="container">
-            <h1>Create New User</h1>
-        </div>
+@extends('admin.layout')
+
+@section('content')
+<div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6">
+        <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-150 mb-4">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Back to Dashboard
+        </a>
+        <h1 class="text-2xl font-bold text-gray-800">Create New User</h1>
     </div>
 
-    <div class="container">
-        <a href="{{ route('admin.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+    <!-- Form Card -->
+    <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+        <form action="{{ route('admin.users.store') }}" method="POST">
+            @csrf
 
-        <div class="card">
-            <form action="{{ route('admin.users.store') }}" method="POST">
-                @csrf
+            <!-- Name Field -->
+            <div class="mb-6">
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                <input type="text" name="name" id="name" value="{{ old('name') }}" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150 @error('name') border-red-500 @enderror">
+                @error('name')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" name="name" id="name" value="{{ old('name') }}" required>
-                    @error('name')
-                        <div class="error">{{ $message }}</div>
-                    @enderror
-                </div>
+            <!-- Email Field -->
+            <div class="mb-6">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input type="email" name="email" id="email" value="{{ old('email') }}" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150 @error('email') border-red-500 @enderror">
+                @error('email')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" value="{{ old('email') }}" required>
-                    @error('email')
-                        <div class="error">{{ $message }}</div>
-                    @enderror
-                </div>
+            <!-- Password Field -->
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                <input type="password" name="password" id="password" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150 @error('password') border-red-500 @enderror">
+                @error('password')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" name="password" id="password" required>
-                    @error('password')
-                        <div class="error">{{ $message }}</div>
-                    @enderror
-                </div>
+            <!-- Confirm Password Field -->
+            <div class="mb-6">
+                <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                <input type="password" name="password_confirmation" id="password_confirmation" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150">
+            </div>
 
-                <div class="form-group">
-                    <label for="password_confirmation">Confirm Password</label>
-                    <input type="password" name="password_confirmation" id="password_confirmation" required>
-                </div>
+            <!-- Admin Access Checkbox -->
+            <div class="mb-8">
+                <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" name="is_admin" value="1" {{ old('is_admin') ? 'checked' : '' }} 
+                        class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    <span class="text-sm font-medium text-gray-700">Admin Access</span>
+                </label>
+            </div>
 
-                <div class="form-group">
-                    <label>
-                        <input type="checkbox" name="is_admin" value="1" {{ old('is_admin') ? 'checked' : '' }}>
-                        Admin Access
-                    </label>
-                </div>
-
-                <div class="form-group">
-                    <button type="submit" class="btn btn-primary">Create User</button>
-                    <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">Cancel</a>
-                </div>
-            </form>
-        </div>
+            <!-- Submit Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 shadow-md">
+                    Create User
+                </button>
+                <a href="{{ route('admin.dashboard') }}" class="flex-1 text-center px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg transition-colors duration-200">
+                    Cancel
+                </a>
+            </div>
+        </form>
     </div>
-</body>
-</html>
+</div>
+@endsection
